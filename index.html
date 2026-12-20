@@ -117,6 +117,14 @@ footer{padding:56px 0;color:var(--soft);font-size:15px;border-top:1px solid var(
 .risk h2{font-size:17px;letter-spacing:0;color:var(--text)}
 .risk p{max-width:76ch}.risk p+p{margin-top:12px}
 .copy{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.linkbtn{font:inherit;color:var(--text);background:none;border:0;padding:8px 0;text-decoration:underline;cursor:pointer}
+.linkbtn:focus-visible,.consent button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.consent{position:fixed;z-index:10;left:20px;right:20px;bottom:20px;max-width:440px;background:var(--card);border:1px solid #35538f;border-radius:16px;padding:20px 22px;box-shadow:0 12px 40px rgba(0,0,0,.5);font-size:15px;line-height:1.5}
+.consent[hidden]{display:none}
+.consent p{color:var(--soft)}
+.consent div{display:flex;gap:10px;margin-top:14px}
+.consent button{flex:1;font:600 15px/1 inherit;font-family:inherit;min-height:44px;border:1px solid #35538f;border-radius:10px;background:transparent;color:var(--text);cursor:pointer}
+.consent button:hover{background:#0f1e40}
 @media(max-width:900px){
  .menu{display:block}
  nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;padding:8px 20px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -273,8 +281,17 @@ footer{padding:56px 0;color:var(--soft);font-size:15px;border-top:1px solid var(
     <h2 data-t="riskH">Risk Disclosure</h2>
     <div><p data-t="risk1">Nova Fintech provides data-driven information and technology tools, not investment advice. Trading carries a risk of capital loss.</p></div>
   </div>
+  <div class="risk" id="privacy">
+    <h2 data-t="privH">Privacy</h2>
+    <div><p data-t="priv1">With your permission, we use Google Analytics cookies to measure visits: approximate location, device type, the site you came from and the buttons you click. Google processes this data on our behalf. We do not use it for advertising. If you decline, Google Analytics is not loaded.</p>
+    <button data-t="privBtn" class="linkbtn" id="consent-open" type="button">Change cookie choice</button></div>
+  </div>
   <p data-t="copy" class="copy">© 2026 Nova Fintech. All rights reserved.</p>
 </div></footer>
+<section class="consent" id="consent" aria-labelledby="consent-text" hidden>
+  <p id="consent-text"><span data-t="ckText">May we use Google Analytics cookies to see how many people visit and where they come from?</span> <a data-t="ckMore" href="#privacy">Details</a></p>
+  <div><button data-t="ckNo" id="consent-no" type="button">Decline</button><button data-t="ckYes" id="consent-yes" type="button">Accept</button></div>
+</section>
 <script>
 // Language: ?lang= > saved choice > time zone (Türkiye = Turkish, elsewhere = English). No network request, no IP lookup.
 (function(){
@@ -367,6 +384,13 @@ footer{padding:56px 0;color:var(--soft);font-size:15px;border-top:1px solid var(
  ftSoc:"Takip edin",
  riskH:"Risk Bildirimi",
  risk1:"Nova Fintech, veriye dayalı bilgi ve teknoloji araçları sunar; yatırım danışmanlığı hizmeti vermez. Finansal işlemler sermaye kaybı riski taşır.",
+ privH:"Gizlilik",
+ priv1:"İzin verirseniz ziyaretleri ölçmek için Google Analytics çerezleri kullanırız: yaklaşık konum, cihaz türü, hangi siteden geldiğiniz ve tıkladığınız düğmeler. Bu verileri bizim adımıza Google işler. Reklam amacıyla kullanmayız. Reddederseniz Google Analytics yüklenmez.",
+ privBtn:"Çerez tercihini değiştir",
+ ckText:"Kaç kişinin geldiğini ve nereden geldiğini görmek için Google Analytics çerezleri kullanabilir miyiz?",
+ ckMore:"Ayrıntılar",
+ ckNo:"Reddet",
+ ckYes:"Kabul et",
  copy:"© 2026 Nova Fintech. Tüm hakları saklıdır.",
  menu:"Menü"
 };
@@ -392,6 +416,39 @@ footer{padding:56px 0;color:var(--soft);font-size:15px;border-top:1px solid var(
   menu.addEventListener('click',function(){open(!nav.classList.contains('open'))});
   nav.addEventListener('click',function(e){if(e.target.closest('a'))open(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){open(false);menu.focus()}});
+})();
+// Visitor statistics: Google Analytics loads only after "Accept", and only on the live domain (previews are not counted).
+(function(){
+  var ID='G-P2LXL6J5FJ',KEY='nova-consent',live=/^(www\.)?novafintech\.space$/.test(location.hostname),on=false;
+  var box=document.getElementById('consent'),choice=null;
+  function gtag(){window.dataLayer.push(arguments)}
+  function start(){
+    if(on||!live)return;on=true;
+    window.dataLayer=window.dataLayer||[];
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+    gtag('js',new Date());
+    gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);
+  }
+  function stop(){
+    window['ga-disable-'+ID]=true;
+    document.cookie.split(';').forEach(function(c){
+      var n=c.split('=')[0].trim();
+      if(/^_ga/.test(n))['','; domain=.novafintech.space'].forEach(function(d){document.cookie=n+'=; max-age=0; path=/'+d});
+    });
+    if(on)location.reload();
+  }
+  function pick(v){try{localStorage.setItem(KEY,v)}catch(e){}box.hidden=true;v==='yes'?start():stop()}
+  try{choice=localStorage.getItem(KEY)}catch(e){}
+  if(choice==='yes')start();else if(choice!=='no')box.hidden=false;
+  document.getElementById('consent-yes').addEventListener('click',function(){pick('yes')});
+  document.getElementById('consent-no').addEventListener('click',function(){pick('no')});
+  document.getElementById('consent-open').addEventListener('click',function(){box.hidden=false;document.getElementById('consent-no').focus()});
+  var NAMES={btnWait:'waitlist',btnTg:'telegram',btnMsg:'message'};
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="http"]');if(!a||!on)return;
+    gtag('event','contact_click',{button:NAMES[a.dataset.t]||'footer_'+a.textContent.trim().toLowerCase(),page_language:document.documentElement.lang});
+  });
 })();
 </script>
 </body>

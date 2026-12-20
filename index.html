@@ -116,8 +116,12 @@ footer{padding:56px 0;color:var(--soft);font-size:15px;border-top:1px solid var(
 .risk{margin-top:40px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 3fr;gap:12px 40px;line-height:1.7}
 .risk h2{font-size:17px;letter-spacing:0;color:var(--text)}
 .risk p{max-width:76ch}.risk p+p{margin-top:12px}
-.copy{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
-.linkbtn{font:inherit;color:var(--text);background:none;border:0;padding:8px 0;text-decoration:underline;cursor:pointer}
+.copy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.linkbtn{font:inherit;color:var(--soft);background:none;border:0;padding:8px 0;cursor:pointer}
+.linkbtn:hover{color:var(--text);text-decoration:underline}
+.consent .linkbtn{flex:none;min-height:0;padding:0;border:0;font:inherit;color:var(--soft);text-decoration:underline}
+.consent .linkbtn:hover{background:none;color:var(--text)}
+.consent #consent-info{margin-top:6px;font-size:14px}
 .linkbtn:focus-visible,.consent button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
 .consent{position:fixed;z-index:10;left:20px;right:20px;bottom:20px;max-width:360px;background:var(--card);border:1px solid #35538f;border-radius:16px;padding:14px 18px;box-shadow:0 12px 40px rgba(0,0,0,.5);font-size:15px;line-height:1.5}
 .consent[hidden]{display:none}
@@ -281,15 +285,11 @@ footer{padding:56px 0;color:var(--soft);font-size:15px;border-top:1px solid var(
     <h2 data-t="riskH">Risk Disclosure</h2>
     <div><p data-t="risk1">Nova Fintech provides data-driven information and technology tools, not investment advice. Trading carries a risk of capital loss.</p></div>
   </div>
-  <div class="risk" id="privacy">
-    <h2 data-t="privH">Privacy</h2>
-    <div><p data-t="priv1">With your permission, we use Google Analytics cookies to measure visits: approximate location, device type, the site you came from and the buttons you click. Google processes this data on our behalf. We do not use it for advertising. If you decline, Google Analytics is not loaded.</p>
-    <button data-t="privBtn" class="linkbtn" id="consent-open" type="button">Change cookie choice</button></div>
-  </div>
-  <p data-t="copy" class="copy">© 2026 Nova Fintech. All rights reserved.</p>
+  <div class="copy"><p data-t="copy">© 2026 Nova Fintech. All rights reserved.</p><button data-t="privBtn" class="linkbtn" id="consent-open" type="button">Cookie preferences</button></div>
 </div></footer>
 <section class="consent" id="consent" aria-labelledby="consent-text" hidden>
-  <p id="consent-text"><span data-t="ckText">Accept cookies?</span> <a data-t="ckMore" href="#privacy">Details</a></p>
+  <p id="consent-text"><span data-t="ckText">Accept cookies?</span> <button data-t="ckMore" class="linkbtn" id="consent-more" type="button" aria-expanded="false" aria-controls="consent-info">Details</button></p>
+  <p data-t="ckInfo" id="consent-info" hidden>We keep visit statistics with Google Analytics. Not used for advertising.</p>
   <div><button data-t="ckNo" id="consent-no" type="button">Decline</button><button data-t="ckYes" id="consent-yes" type="button">Accept</button></div>
 </section>
 <script>
@@ -384,11 +384,10 @@ footer{padding:56px 0;color:var(--soft);font-size:15px;border-top:1px solid var(
  ftSoc:"Takip edin",
  riskH:"Risk Bildirimi",
  risk1:"Nova Fintech, veriye dayalı bilgi ve teknoloji araçları sunar; yatırım danışmanlığı hizmeti vermez. Finansal işlemler sermaye kaybı riski taşır.",
- privH:"Gizlilik",
- priv1:"İzin verirseniz ziyaretleri ölçmek için Google Analytics çerezleri kullanırız: yaklaşık konum, cihaz türü, hangi siteden geldiğiniz ve tıkladığınız düğmeler. Bu verileri bizim adımıza Google işler. Reklam amacıyla kullanmayız. Reddederseniz Google Analytics yüklenmez.",
- privBtn:"Çerez tercihini değiştir",
+ privBtn:"Çerez tercihleri",
  ckText:"Çerezleri kabul ediyor musunuz?",
  ckMore:"Ayrıntılar",
+ ckInfo:"Google Analytics ile ziyaret istatistiği tutarız. Reklam için kullanmayız.",
  ckNo:"Reddet",
  ckYes:"Kabul et",
  copy:"© 2026 Nova Fintech. Tüm hakları saklıdır.",
@@ -444,6 +443,7 @@ footer{padding:56px 0;color:var(--soft);font-size:15px;border-top:1px solid var(
   document.getElementById('consent-yes').addEventListener('click',function(){pick('yes')});
   document.getElementById('consent-no').addEventListener('click',function(){pick('no')});
   document.getElementById('consent-open').addEventListener('click',function(){box.hidden=false;document.getElementById('consent-no').focus()});
+  document.getElementById('consent-more').addEventListener('click',function(){var i=document.getElementById('consent-info');i.hidden=!i.hidden;this.setAttribute('aria-expanded',!i.hidden)});
   var NAMES={btnWait:'waitlist',btnTg:'telegram',btnMsg:'message'};
   document.addEventListener('click',function(e){
     var a=e.target.closest('a[href^="http"]');if(!a||!on)return;

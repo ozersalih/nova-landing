@@ -270,8 +270,8 @@ footer{padding:56px 0;color:var(--soft);font-size:15px;border-top:1px solid var(
 <section class="join" id="contact"><div class="wrap">
   <h2 data-t="joinH">Access by design. Built with discipline.</h2>
   <p data-t="joinText">Nova Fintech products are introduced through a controlled access process. Join our community to follow development updates and receive information about product availability.</p>
-  <div class="btns"><a data-t="btnWait" class="btn" href="https://www.instagram.com/onovafintech/" rel="noopener">Join the waitlist</a><a data-t="btnTg" class="btn alt" href="https://t.me/OmNovaFintech" rel="noopener">Follow on Telegram</a><a data-t="btnMsg" class="btn alt" href="https://ig.me/m/onovafintech" rel="noopener">Message Nova</a></div>
-  <p data-t="joinHow" class="how-to">To join the waitlist, send us the word “waitlist” on Instagram.</p>
+  <div class="btns"><a data-t="btnWait" class="btn" href="https://t.me/oNovaFintech" rel="noopener">Join the waitlist</a><a data-t="btnTg" class="btn alt" href="https://t.me/OmNovaFintech" rel="noopener">Follow on Telegram</a><a data-t="btnIg" class="btn alt" href="https://www.instagram.com/onovafintech/" rel="noopener">Follow on Instagram</a></div>
+  <p data-t="joinHow" class="how-to">To join the waitlist, send us the word “waitlist” on Telegram.</p>
 </div></section>
 </main>
 
@@ -376,8 +376,8 @@ footer{padding:56px 0;color:var(--soft);font-size:15px;border-top:1px solid var(
  joinText:"Nova Fintech ürünlerine kontrollü erişim süreciyle ulaşılmaktadır. Geliştirme sürecini takip etmek ve ürünlerin erişilebilirliği hakkında bilgi almak için topluluğumuza katılabilirsiniz.",
  btnWait:"Bekleme listesine katılın",
  btnTg:"Telegram’da takip edin",
- btnMsg:"Nova’ya yazın",
- joinHow:"Bekleme listesi için Instagram’dan bize “bekleme listesi” yazmanız yeterli.",
+ btnIg:"Instagram’da takip edin",
+ joinHow:"Bekleme listesi için Telegram’dan bize “bekleme listesi” yazmanız yeterli.",
  ft1:"Ham veriden içgörüye.",
  ft2:"Karar sizin, disiplin bizden.",
  ftNav:"Sayfalar",
@@ -444,7 +444,7 @@ footer{padding:56px 0;color:var(--soft);font-size:15px;border-top:1px solid var(
   document.getElementById('consent-no').addEventListener('click',function(){pick('no')});
   document.getElementById('consent-open').addEventListener('click',function(){box.hidden=false;document.getElementById('consent-no').focus()});
   document.getElementById('consent-more').addEventListener('click',function(){var i=document.getElementById('consent-info');i.hidden=!i.hidden;this.setAttribute('aria-expanded',!i.hidden)});
-  var NAMES={btnWait:'waitlist',btnTg:'telegram',btnMsg:'message'};
+  var NAMES={btnWait:'waitlist',btnTg:'telegram',btnIg:'instagram'};
   document.addEventListener('click',function(e){
     var a=e.target.closest('a[href^="http"]');if(!a||!on)return;
     gtag('event','contact_click',{button:NAMES[a.dataset.t]||'footer_'+a.textContent.trim().toLowerCase(),page_language:document.documentElement.lang});
